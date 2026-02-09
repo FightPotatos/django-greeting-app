@@ -1,0 +1,26 @@
+{% extends 'greeting_app/base.html' %}
+
+{% block content %}
+    <h2>Введите ваше имя</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            {% if form.errors %}
+                <p class="error">Пожалуйста, введите имя</p>
+            {% endif %}
+        </div>
+        <button type="submit">Отправить</button>
+    </form>
+
+    {% if recent_names %}
+    <div class="users-list">
+        <h3>Последние посетители:</h3>
+        <ul>
+            {% for user in recent_names %}
+                <li>{{ user.name }} ({{ user.created_at|date:"d.m.Y H:i" }})</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+{% endblock %}
